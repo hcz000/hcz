@@ -37,13 +37,14 @@ public class Server {
                             socketChannel.pipeline()
                                     .addLast(new RpcEncoder());
                             socketChannel.pipeline()
-                                    .addLast(new SimpleChatServerHandler());
+                                    .addLast(new ServerHandler());
                         }
                     })
                     .option(ChannelOption.SO_BACKLOG, 128)
                     .childOption(ChannelOption.SO_KEEPALIVE, true);
-            b.bind( port).sync().channel().closeFuture().sync();
+            io.netty.channel.ChannelFuture ch = b.bind(port).sync();
             logger.info("Server started at port " + port);
+            ch.channel().closeFuture().sync();
         }finally {
             workerGroup.shutdownGracefully();
             bossGroup.shutdownGracefully();

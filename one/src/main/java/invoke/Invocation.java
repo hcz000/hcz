@@ -1,5 +1,7 @@
 package invoke;
 
+import socket.codec.RpcRequest;
+
 public class Invocation {
     private String serviceVersion;
     private String ClassName;
@@ -54,5 +56,14 @@ public class Invocation {
 
     public void setParameterTypes(Class<?>[] parameterTypes) {
         this.parameterTypes = parameterTypes;
+    }
+
+    public Invocation(RpcRequest rpcRequest){
+        this.serviceVersion = rpcRequest.getServiceVersion();
+        this.ClassName = rpcRequest.getClassName();
+        this.methodName = rpcRequest.getMethodName();
+        this.parameters = rpcRequest.getParameters();
+        this.parameterTypes = rpcRequest.getParameterTypes();
+        this.methodCode = rpcRequest.getMethodCode();
     }
 }

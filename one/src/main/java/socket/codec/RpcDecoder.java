@@ -62,11 +62,26 @@ public class RpcDecoder extends ByteToMessageDecoder {
         header.setMsgLen(data.length);
 
         RpcSerialization rpcSerialization = SerializableFactory.get(RpcSerializationEnum.get(serialization));
-        final String body = rpcSerialization.deserialize(data, String.class);
-        RpcProtocol protocol = new RpcProtocol<>();
-        protocol.setHeader(header);
-        protocol.setBody(body);
-        out.add(protocol);
+        switch (msgTypeEnum) {
+            case REQUEST: {
+                RpcRequest body = rpcSerialization.deserialize(data, RpcRequest.class);
+                RpcProtocol<RpcRequest> protocol = new RpcProtocol<>();
+                protocol.setHeader(header);
+                protocol.setBody(body);
+                out.add(protocol);
+                break;
+            }
+            case RESPONSE: {
+                RpcResponse body = rpcSerialization.deserialize(data, RpcResponse.class);
+                RpcProtocol<RpcResponse> protocol = new RpcProtocol<>();
+                protocol.setHeader(header);
+                protocol.setBody(body);
+                out.add(protocol);
+                break;
+            }
+            default:
+                throw new IOException("不支持的消息类型: " + msgTypeEnum);
+        }
 
 
 

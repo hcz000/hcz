@@ -10,7 +10,11 @@ public class InvokerFactory {
     static {
         invokerMap.put(RpcInvoker.JDK,new JDKReflectionInvoker());
     }
-    public Invoker getInvoker(RpcInvoker rpcInvoker){
+    public static Invoker get(RpcInvoker rpcInvoker){
         return invokerMap.get(rpcInvoker);
     }
 }
+
+
+
+
